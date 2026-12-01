@@ -13,10 +13,12 @@ def save_report(
     answer: str,
     user_id: str = "default",
     sql_used: Optional[str] = None,
+    session_id: Optional[str] = None,
 ) -> SavedReport:
     """Save a new report. Returns the saved SavedReport with its assigned id."""
     report = SavedReport(
         user_id=user_id,
+        session_id=session_id,
         name=name,
         question=question,
         sql_used=sql_used,
@@ -65,6 +67,18 @@ def delete_report(session: Session, report_id: int, user_id: str = "default") ->
     session.delete(report)
     session.commit()
     return True
+
+
+def list_reports_by_session(
+    session: Session, session_id: str, user_id: str = "default",
+) -> list[SavedReport]:
+    """Return all reports created in a given CLI session."""
+    return (
+        session.query(SavedReport)
+        .filter(SavedReport.user_id == user_id, SavedReport.session_id == session_id)
+        .order_by(SavedReport.id)
+        .all()
+    )
 
 
 def set_preference(session: Session, key: str, value: str, user_id: str = "default") -> None:

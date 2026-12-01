@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from app.reports.models import Base, SUPPORTED_PREFERENCE_KEYS, init_db
 from app.reports.crud import (
     save_report, list_reports, get_report, delete_report,
-    search_reports, set_preference, get_preference,
+    search_reports, list_reports_by_session, set_preference, get_preference,
 )
 
 
@@ -156,6 +156,47 @@ def test_admin_persona_does_not_affect_user(session):
     set_preference(session, key="persona", value="Be concise.", user_id="system")
     result = get_preference(session, "persona", user_id="alice")
     assert result is None
+
+
+# ---------------------------------------------------------------------------
+# session_id scoped deletion
+# ---------------------------------------------------------------------------
+
+def test_save_report_stores_session_id(session):
+    report = save_report(session, name="R1", question="q", answer="a", session_id="sess-abc")
+    assert report.session_id == "sess-abc"
+
+
+def test_save_report_session_id_nullable(session):
+    report = save_report(session, name="R1", question="q", answer="a")
+    assert report.session_id is None
+
+
+def test_list_reports_by_session_returns_matching(session):
+    save_report(session, name="A", question="q", answer="a", session_id="sess-1")
+    save_report(session, name="B", question="q", answer="a", session_id="sess-1")
+    save_report(session, name="C", question="q", answer="a", session_id="sess-2")
+    matches = list_reports_by_session(session, "sess-1")
+    assert len(matches) == 2
+    assert {m.name for m in matches} == {"A", "B"}
+
+
+def test_list_reports_by_session_empty(session):
+    save_report(session, name="A", question="q", answer="a", session_id="sess-1")
+    matches = list_reports_by_session(session, "nonexistent")
+    assert matches == []
+
+
+def test_list_reports_by_session_user_isolation(session):
+    """Session deletion must respect user_id isolation."""
+    save_report(session, name="A", question="q", answer="a", session_id="sess-1", user_id="alice")
+    save_report(session, name="B", question="q", answer="a", session_id="sess-1", user_id="bob")
+    alice = list_reports_by_session(session, "sess-1", user_id="alice")
+    bob = list_reports_by_session(session, "sess-1", user_id="bob")
+    assert len(alice) == 1
+    assert len(bob) == 1
+    assert alice[0].name == "A"
+    assert bob[0].name == "B"
 
 
 def test_in_memory_db_no_file_created(tmp_path, session):

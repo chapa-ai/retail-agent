@@ -9,7 +9,8 @@ Slash commands:
     /list                 List all saved reports
     /view <id>            View a saved report by ID
     /export <id>          Export a saved report as a Markdown file
-    /delete <id>          Delete a report (requires YES confirmation)
+    /delete <id|text>     Delete a report by ID or search text (requires YES confirmation)
+    /delete-session       Delete all reports saved in this conversation
     /set <key> <value>    Set a user preference
     /prefs                Show all preferences
     /help or /?           Show this help text
@@ -48,7 +49,8 @@ Type a natural-language question about sales, customers, or products.
   /list                 List all saved reports
   /view [i]<id>[/i]          View a saved report by ID
   /export [i]<id>[/i]        Export a saved report as a Markdown file
-  /delete [i]<id>[/i]        Delete a report (requires YES confirmation)
+  /delete [i]<id|text>[/i]    Delete a report by ID or search text (requires YES)
+  /delete-session       Delete all reports from this conversation
   /set [i]<key> <value>[/i]  Set a preference (default_period, verbosity)
   /prefs                Show all preferences
   /help or /?           Show this help

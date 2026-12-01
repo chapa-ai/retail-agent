@@ -265,6 +265,7 @@ You: Create a report for Q1 including insights and action items for Q2
 | `/export <id>` | Export a report as a Markdown file to `exports/` |
 | `/delete <id>` | Delete a report by ID (requires `YES` confirmation) |
 | `/delete <text>` | Natural-language delete — searches name/question/answer, shows matches, then asks `YES` |
+| `/delete-session` | Delete all reports saved in this conversation (requires `YES` confirmation) |
 | `/admin-persona <text>` | Set company-wide default tone (applies to all users without a personal persona) |
 | `/set <key> <value>` | Set a user preference |
 | `/prefs` | Show all current preferences |

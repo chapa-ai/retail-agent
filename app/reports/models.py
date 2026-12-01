@@ -14,6 +14,7 @@ class SavedReport(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     user_id: Mapped[str] = mapped_column(String(255), nullable=False, default="default")
+    session_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)  # CLI session UUID
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     question: Mapped[str] = mapped_column(Text, nullable=False)
     sql_used: Mapped[Optional[str]] = mapped_column(Text, nullable=True)  # nullable: None for RAG-verbatim hits

@@ -354,6 +354,7 @@ def node_handle_command(state: AgentState, **kwargs) -> dict:
             question=state.get("question", ""),
             answer=state.get("answer", ""),
             sql_used=state.get("sql_generated"),
+            session_id=state.get("session_id"),
         )
         return {"answer": answer, "status": "success"}
 
@@ -370,6 +371,25 @@ def node_handle_command(state: AgentState, **kwargs) -> dict:
             return {"answer": "Usage: /view <id>", "status": "failed"}
         view_report = make_view_report_tool(db_session, user_id=user_id)
         return {"answer": view_report(report_id), "status": "success"}
+
+    # /delete-session — delete all reports created in this conversation
+    if cmd.lower() == "/delete-session":
+        from app.reports.crud import list_reports_by_session
+        session_id = state.get("session_id")
+        if not session_id:
+            return {"answer": "No session ID available.", "status": "failed"}
+        matches = list_reports_by_session(db_session, session_id, user_id=user_id)
+        if not matches:
+            return {"answer": "No reports were saved in this conversation.", "status": "failed"}
+        lines = [f"Found {len(matches)} report(s) from this conversation:"]
+        for r in matches:
+            excerpt = r.question[:60] + ("..." if len(r.question) > 60 else "")
+            lines.append(f"  [{r.id}] {r.name} — {excerpt}")
+        lines.append("\nType YES to delete all, or anything else to cancel.")
+        return {
+            "pending_delete_ids": [r.id for r in matches],
+            "answer": "\n".join(lines),
+        }
 
     # /delete <id|text>
     if cmd.lower().startswith("/delete "):

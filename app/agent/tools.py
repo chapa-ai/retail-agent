@@ -78,7 +78,10 @@ def make_query_golden_bucket_tool(chroma_client: Any, threshold: float = 0.90):
 def make_save_report_tool(db_session: Session, user_id: str = "default"):
     """Create a save_report tool bound to the given SQLAlchemy session."""
 
-    def save_report(name: str, question: str, answer: str, sql_used: Optional[str] = None) -> str:
+    def save_report(
+        name: str, question: str, answer: str,
+        sql_used: Optional[str] = None, session_id: Optional[str] = None,
+    ) -> str:
         """Save a query result as a named report.
 
         Args:
@@ -86,6 +89,7 @@ def make_save_report_tool(db_session: Session, user_id: str = "default"):
             question: Original natural language question.
             answer: Gemini-synthesized answer (PII-masked).
             sql_used: The SQL used (None for RAG-verbatim hits).
+            session_id: CLI session UUID (for session-scoped deletion).
 
         Returns:
             Confirmation string.
@@ -93,7 +97,7 @@ def make_save_report_tool(db_session: Session, user_id: str = "default"):
         try:
             report = crud_save_report(
                 db_session, name=name, question=question, answer=answer,
-                user_id=user_id, sql_used=sql_used,
+                user_id=user_id, sql_used=sql_used, session_id=session_id,
             )
             return f"Report '{name}' saved with ID {report.id}."
         except Exception as exc:
