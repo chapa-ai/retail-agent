@@ -38,6 +38,8 @@ class GeminiClient:
             self._llm = ChatGoogleGenerativeAI(
                 model=self.model,
                 google_api_key=self.api_key,
+                request_timeout=30,  # 30s per call — prevents indefinite hangs
+                retries=0,  # we handle retries ourselves in invoke_llm
             )
         return self._llm
 
@@ -108,8 +110,9 @@ class GeminiClient:
                 ) or "429" in str(exc) or "ResourceExhausted" in type(exc).__name__
 
                 is_server_error = "500" in str(exc) or "503" in str(exc) or "502" in str(exc)
+                is_timeout = "timeout" in str(exc).lower() or "Timeout" in type(exc).__name__
 
-                if not (is_rate_limit or is_server_error):
+                if not (is_rate_limit or is_server_error or is_timeout):
                     raise
 
                 sleep_duration = self._sleep_duration(attempt)
