@@ -1,0 +1,15 @@
+.env
+data/
+logs/
+exports/
+.idea/
+pyproject.toml
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+*.egg-info/
+venv/
+.venv/
+.coverage
+htmlcov/

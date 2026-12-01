@@ -1,0 +1,58 @@
+{
+  "ORDERS": [
+    {"order_id": 1, "user_id": 101, "status": "Complete", "created_at": "2024-01-15", "num_of_item": 2},
+    {"order_id": 2, "user_id": 102, "status": "Returned", "created_at": "2024-01-16", "num_of_item": 1},
+    {"order_id": 3, "user_id": 103, "status": "Complete", "created_at": "2024-02-01", "num_of_item": 3},
+    {"order_id": 4, "user_id": 104, "status": "Cancelled", "created_at": "2024-02-14", "num_of_item": 1},
+    {"order_id": 5, "user_id": 105, "status": "Complete", "created_at": "2024-03-01", "num_of_item": 4}
+  ],
+  "ORDER_ITEMS": [
+    {"order_id": 1, "product_id": 201, "sale_price": 49.99, "status": "Complete", "created_at": "2024-01-15"},
+    {"order_id": 1, "product_id": 202, "sale_price": 29.99, "status": "Complete", "created_at": "2024-01-15"},
+    {"order_id": 2, "product_id": 203, "sale_price": 89.99, "status": "Returned", "created_at": "2024-01-16"},
+    {"order_id": 3, "product_id": 201, "sale_price": 49.99, "status": "Complete", "created_at": "2024-02-01"},
+    {"order_id": 3, "product_id": 204, "sale_price": 15.00, "status": "Complete", "created_at": "2024-02-01"}
+  ],
+  "PRODUCTS": [
+    {"id": 201, "name": "Classic Tee", "brand": "Levi's", "category": "Tops & Tees", "retail_price": 59.99, "cost": 22.00},
+    {"id": 202, "name": "Cargo Shorts", "brand": "Columbia", "category": "Shorts", "retail_price": 39.99, "cost": 14.00},
+    {"id": 203, "name": "Running Shoes", "brand": "Nike", "category": "Footwear", "retail_price": 110.00, "cost": 45.00},
+    {"id": 204, "name": "Baseball Cap", "brand": "New Era", "category": "Accessories", "retail_price": 25.00, "cost": 8.00},
+    {"id": 205, "name": "Denim Jacket", "brand": "Levi's", "category": "Outerwear", "retail_price": 89.99, "cost": 35.00}
+  ],
+  "USERS": [
+    {"id": 101, "age": 28, "gender": "M", "country": "USA", "state": "CA", "city": "San Francisco", "zip": "94102", "email": "alice@example.com", "first_name": "Alice", "last_name": "Smith", "latitude": 37.7749, "longitude": -122.4194},
+    {"id": 102, "age": 35, "gender": "F", "country": "USA", "state": "NY", "city": "New York", "zip": "10001", "email": "bob@example.com", "first_name": "Bob", "last_name": "Jones", "latitude": 40.7128, "longitude": -74.0060},
+    {"id": 103, "age": 22, "gender": "F", "country": "UK", "state": "ENG", "city": "London", "zip": "SW1A", "email": "carol@example.com", "first_name": "Carol", "last_name": "White", "latitude": 51.5074, "longitude": -0.1278},
+    {"id": 104, "age": 45, "gender": "M", "country": "USA", "state": "TX", "city": "Austin", "zip": "73301", "email": "dave@example.com", "first_name": "Dave", "last_name": "Brown", "latitude": 30.2672, "longitude": -97.7431},
+    {"id": 105, "age": 31, "gender": "F", "country": "Canada", "state": "ON", "city": "Toronto", "zip": "M5H", "email": "eve@example.com", "first_name": "Eve", "last_name": "Davis", "latitude": 43.6532, "longitude": -79.3832}
+  ],
+  "REVENUE": [
+    {"month": "2024-01", "total_revenue": 169.97, "order_count": 2},
+    {"month": "2024-02", "total_revenue": 64.99, "order_count": 2},
+    {"month": "2024-03", "total_revenue": 0.00, "order_count": 0}
+  ],
+  "RETURN_RATE": [
+    {"category": "Footwear", "total_items": 10, "returned_items": 3, "return_rate": 0.30},
+    {"category": "Tops & Tees", "total_items": 25, "returned_items": 2, "return_rate": 0.08},
+    {"category": "Shorts", "total_items": 15, "returned_items": 1, "return_rate": 0.07}
+  ],
+  "BRAND": [
+    {"brand": "Levi's", "total_revenue": 219.97, "order_count": 3},
+    {"brand": "Nike", "total_revenue": 89.99, "order_count": 1},
+    {"brand": "Columbia", "total_revenue": 29.99, "order_count": 1}
+  ],
+  "CATEGORY": [
+    {"category": "Tops & Tees", "total_revenue": 99.98, "item_count": 2},
+    {"category": "Footwear", "total_revenue": 89.99, "item_count": 1},
+    {"category": "Shorts", "total_revenue": 29.99, "item_count": 1}
+  ],
+  "AVG": [
+    {"metric": "avg_order_value", "value": 51.99}
+  ],
+  "COUNT": [
+    {"country": "USA", "customer_count": 3},
+    {"country": "UK", "customer_count": 1},
+    {"country": "Canada", "customer_count": 1}
+  ]
+}
