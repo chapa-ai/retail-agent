@@ -21,6 +21,7 @@ from app.cli import (
     _is_exit_command,
     _is_help_command,
     _is_slash_command,
+    _detect_session_delete,
     _display_answer,
     _run_once,
 )
@@ -258,3 +259,46 @@ def test_blank_input_does_not_call_graph():
     state_arg = mock_graph.invoke.call_args[0][0]
     assert state_arg["question"] == ""
     assert state_arg["command"] is None
+
+
+# ---------------------------------------------------------------------------
+# NL session deletion detection
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("text", [
+    "Delete all reports we made in this conversation",
+    "delete all the reports we made in this conversation",
+    "Delete all reports from this conversation.",
+    "delete all reports in this session",
+    "  Delete all reports we made in this conversation!  ",
+])
+def test_detect_session_delete_positive(text):
+    assert _detect_session_delete(text) is True
+
+
+@pytest.mark.parametrize("text", [
+    "What is total revenue?",
+    "delete report 5",
+    "delete all Nike reports",
+    "/delete-session",
+    "",
+])
+def test_detect_session_delete_negative(text):
+    assert _detect_session_delete(text) is False
+
+
+def test_nl_session_delete_routes_as_command():
+    """NL session-delete phrase is rewritten to /delete-session command."""
+    mock_graph = MagicMock()
+    mock_graph.invoke.return_value = {"answer": "Found 2 report(s)..."}
+
+    answer, sql, interrupt_prompt = _run_once(
+        graph=mock_graph,
+        config={"configurable": {"thread_id": "nl-del"}},
+        text="Delete all reports we made in this conversation",
+        session_id="test-session",
+    )
+
+    state_arg = mock_graph.invoke.call_args[0][0]
+    assert state_arg["command"] == "/delete-session"
+    assert state_arg["session_id"] == "test-session"

@@ -84,8 +84,29 @@ def _display_answer(answer: str) -> None:
         console.print(Panel(answer, border_style="green"))
 
 
+_SESSION_DELETE_PATTERNS = [
+    "delete all reports we made in this conversation",
+    "delete all reports from this conversation",
+    "delete all reports in this session",
+    "delete all the reports we made in this conversation",
+    "delete all the reports from this conversation",
+    "удали все отчёты из этого разговора",
+    "удали все отчеты из этого разговора",
+]
+
+
+def _detect_session_delete(text: str) -> bool:
+    """Detect natural-language requests to delete all session reports."""
+    t = text.lower().strip().rstrip(".!?")
+    return any(p in t for p in _SESSION_DELETE_PATTERNS)
+
+
 def _build_initial_state(text: str, session_id: str, last_question: str, last_answer: str, last_sql) -> dict:
     is_command = _is_slash_command(text)
+    # Natural-language session deletion → rewrite as /delete-session command
+    if not is_command and _detect_session_delete(text):
+        is_command = True
+        text = "/delete-session"
     return {
         "messages": [],
         "session_id": session_id,
