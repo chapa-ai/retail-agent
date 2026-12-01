@@ -179,7 +179,7 @@ def main() -> None:
     os.makedirs(os.path.dirname(db_path) if os.path.dirname(db_path) else ".", exist_ok=True)
 
     logging.basicConfig(
-        level=logging.WARNING,
+        level=logging.ERROR,
         format="%(asctime)s %(levelname)s %(name)s — %(message)s",
     )
 
